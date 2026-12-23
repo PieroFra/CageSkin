@@ -9,7 +9,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, ci-fix]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -26,6 +26,11 @@ jobs:
     name: Blender ${{ matrix.blender }} | ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
+    env:
+      # Shared runners are much slower than a workstation (the same pipeline takes
+      # ~1.2 s locally): keep the high-density budget a regression guard instead of
+      # a flaky wall-clock race.
+      CAGESKIN_PERF_BUDGET_S: "6.0"
     strategy:
       fail-fast: false
       matrix:
@@ -96,7 +101,7 @@ jobs:
             $log = "ci-logs/blender-${{ matrix.blender }}-${{ runner.os }}-$suite.log"
             Write-Host "::group::$suite on Blender ${{ matrix.blender }}"
             $env:PYTHONUNBUFFERED = "1"
-            $lines = & $env:BLENDER_BIN --factory-startup --background --python $s.FullName 2>&1 |
+            $lines = & $env:BLENDER_BIN --factory-startup --background --python-exit-code 1 --python $s.FullName 2>&1 |
               ForEach-Object { $_.ToString() }
             $code = $LASTEXITCODE
             $lines | Set-Content -LiteralPath $log -Encoding utf8
