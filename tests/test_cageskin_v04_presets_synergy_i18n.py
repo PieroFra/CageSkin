@@ -52,7 +52,7 @@ PASSED = 0
 FAILED = 0
 BENCH: list[str] = []
 
-HIGH_DENSITY_BUDGET_MS = 1500.0
+HIGH_DENSITY_BUDGET_MS = float(os.environ.get("CAGESKIN_PERF_BUDGET_S", "1.5")) * 1000.0
 
 
 def check(name: str, condition: bool, detail: str = "") -> None:
@@ -958,7 +958,7 @@ def test_9_high_density_performance() -> None:
     audit_ms = (time.perf_counter() - t0) * 1000.0
     bench("audit 117k tris", audit_ms, f"islands={report.island_count} dust={report.dust_island_count}")
     check(
-        "audit of 100k+ tris completes under 1.5 s",
+        f"audit of 100k+ tris completes under {HIGH_DENSITY_BUDGET_MS / 1000.0:.2f} s",
         audit_ms < HIGH_DENSITY_BUDGET_MS,
         f"{audit_ms:.1f} ms",
     )
@@ -994,7 +994,11 @@ def test_9_high_density_performance() -> None:
         hd_ms,
         f"method={hd_res.skin_method} orphans={hd_res.qa.orphans_after}",
     )
-    check("high-density pipeline completes under 1.5 s", hd_ms < HIGH_DENSITY_BUDGET_MS, f"{hd_ms:.1f} ms")
+    check(
+        f"high-density pipeline completes under {HIGH_DENSITY_BUDGET_MS / 1000.0:.2f} s",
+        hd_ms < HIGH_DENSITY_BUDGET_MS,
+        f"{hd_ms:.1f} ms",
+    )
     check("high-density flag is reported", hd_res.high_density_used is True, str(hd_res))
     check("high-density pipeline leaves 0 orphans", hd_res.qa.orphans_after == 0, str(hd_res.qa))
     check("high-density pipeline respects the 4-cap", hd_res.qa.max_influences_after <= 4, str(hd_res.qa))

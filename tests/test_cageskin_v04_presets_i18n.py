@@ -48,6 +48,10 @@ from cageskin.cageskin_weight_qa import inspect_weights  # noqa: E402
 PASSED = 0
 FAILED = 0
 
+# Regression-guard budget for the high-density pipeline. Local machines finish in
+# ~1.2 s; shared CI runners are slower, so CI raises it through the environment.
+PERF_BUDGET_S = float(os.environ.get("CAGESKIN_PERF_BUDGET_S", "1.5"))
+
 
 def check(name: str, condition: bool, detail: str = "") -> None:
     global PASSED, FAILED
@@ -382,7 +386,7 @@ def test_3_high_density_benchmark() -> None:
     )
 
     check("high-density mesh >= 100,000 tris", n_faces >= 100_000, f"faces={n_faces}")
-    check("high-density pipeline < 1.5s", total_s < 1.5, f"total={total_s:.3f}s")
+    check(f"high-density pipeline < {PERF_BUDGET_S:.2f}s", total_s < PERF_BUDGET_S, f"total={total_s:.3f}s (budget {PERF_BUDGET_S:.2f}s)")
     check("high-density 0 dust falsely removed", clean_res.removed_dust_islands == 0, str(clean_res))
     check("high-density 0 orphans & <=4 weights", skin_res.qa.orphans_after == 0 and skin_res.qa.over_limit_after == 0 and skin_res.qa.max_influences_after <= 4, str(skin_res.qa))
     check("high-density UV delta == 0.0", uv_max_diff == 0.0, str(uv_max_diff))
