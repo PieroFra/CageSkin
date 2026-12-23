@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Blender
+*.blend
+*.blend1
+
+# Build
+dist/
+*.zip
+
+# Logs and temp
+*.log
+ci-logs/
+_isolated_check.py

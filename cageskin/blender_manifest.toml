@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+
+id = "cageskin"
+version = "0.4.0"
+name = "CageSkin"
+tagline = "Rescue failed weights on AI meshes without losing UVs"
+maintainer = "Pierfrancesco Diodato <pierofra@users.noreply.github.com>"
+type = "add-on"
+website = "https://github.com/PieroFra/CageSkin"
+tags = ["Rigging", "Mesh"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Pierfrancesco Diodato"]
