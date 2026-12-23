@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import os
+import subprocess
 import sys
 import time
 
@@ -250,6 +251,51 @@ def test_case_d_detached_eyes_dust_safety() -> None:
     check("Case D: eyes not deleted as dust (or flagged)", res.removed_dust_islands == 0, f"deleted {res.removed_dust_islands} islands ({res.removed_dust_faces} faces)!")
 
 
+def eevee_engine_id() -> str:
+    """EEVEE identifier exposed by this build: BLENDER_EEVEE_NEXT on 4.2, BLENDER_EEVEE on 5.x."""
+    for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items:
+        if "EEVEE" in item.identifier:
+            return item.identifier
+    return ""
+
+
+def gpu_render_available() -> bool:
+    """Probe one EEVEE render in a throw-away Blender process.
+
+    Hosts without an OpenGL driver (windows-latest runners) abort while creating
+    the GPU context, and an EXCEPTION_ACCESS_VIOLATION cannot be caught from
+    Python, so the probe has to run out of process. CAGESKIN_GPU_RENDER=1 forces
+    the render attempt, CAGESKIN_GPU_RENDER=0 skips it.
+    """
+    mode = os.environ.get("CAGESKIN_GPU_RENDER", "auto").strip().lower()
+    if mode in {"0", "off", "no", "false"}:
+        return False
+    if mode in {"1", "on", "yes", "true"}:
+        return True
+    binary = bpy.app.binary_path
+    if not binary or not os.path.isfile(binary):
+        return False
+    probe = (
+        "import bpy, os, tempfile\n"
+        "probe_scene = bpy.context.scene\n"
+        "probe_scene.render.resolution_x = 16\n"
+        "probe_scene.render.resolution_y = 16\n"
+        "probe_scene.render.filepath = os.path.join(tempfile.gettempdir(), 'cageskin_gpu_probe.png')\n"
+        "bpy.ops.render.render(write_still=True)\n"
+        "print('CAGESKIN_GPU_PROBE_OK')\n"
+    )
+    try:
+        proc = subprocess.run(
+            [binary, "--background", "--factory-startup", "--python-expr", probe],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=180,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0 and b"CAGESKIN_GPU_PROBE_OK" in (proc.stdout or b"")
+
+
 def test_case_e_benchmarks_and_visual_render() -> None:
     print("Case E: Density Benchmarks & EEVEE Visual Render")
     for label, cuts in [("~3k tris", 3), ("~14k tris", 7), ("~55k tris", 15)]:
@@ -292,7 +338,11 @@ def test_case_e_benchmarks_and_visual_render() -> None:
 
     # Setup camera + light + EEVEE render
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE"
+    engine = eevee_engine_id()
+    if not engine or not gpu_render_available():
+        print(f"SKIP: EEVEE render not available on this host (engine={engine or 'none'})")
+        return
+    scene.render.engine = engine
     scene.render.resolution_x = 640
     scene.render.resolution_y = 640
     scene.render.film_transparent = False

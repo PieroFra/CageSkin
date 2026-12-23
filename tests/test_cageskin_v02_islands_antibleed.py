@@ -18,6 +18,7 @@ from __future__ import annotations
 import math
 import os
 import statistics
+import subprocess
 import sys
 import tempfile
 
@@ -750,6 +751,51 @@ def test_6_uv_split_seam_stability() -> None:
     check("soft multi-bone weights across cylinder", len(bones_used) >= 2, f"bones={bones_used}")
 
 
+def eevee_engine_id() -> str:
+    """EEVEE identifier exposed by this build: BLENDER_EEVEE_NEXT on 4.2, BLENDER_EEVEE on 5.x."""
+    for item in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items:
+        if "EEVEE" in item.identifier:
+            return item.identifier
+    return ""
+
+
+def gpu_render_available() -> bool:
+    """Probe one EEVEE render in a throw-away Blender process.
+
+    Hosts without an OpenGL driver (windows-latest runners) abort while creating
+    the GPU context, and an EXCEPTION_ACCESS_VIOLATION cannot be caught from
+    Python, so the probe has to run out of process. CAGESKIN_GPU_RENDER=1 forces
+    the render attempt, CAGESKIN_GPU_RENDER=0 skips it.
+    """
+    mode = os.environ.get("CAGESKIN_GPU_RENDER", "auto").strip().lower()
+    if mode in {"0", "off", "no", "false"}:
+        return False
+    if mode in {"1", "on", "yes", "true"}:
+        return True
+    binary = bpy.app.binary_path
+    if not binary or not os.path.isfile(binary):
+        return False
+    probe = (
+        "import bpy, os, tempfile\n"
+        "probe_scene = bpy.context.scene\n"
+        "probe_scene.render.resolution_x = 16\n"
+        "probe_scene.render.resolution_y = 16\n"
+        "probe_scene.render.filepath = os.path.join(tempfile.gettempdir(), 'cageskin_gpu_probe.png')\n"
+        "bpy.ops.render.render(write_still=True)\n"
+        "print('CAGESKIN_GPU_PROBE_OK')\n"
+    )
+    try:
+        proc = subprocess.run(
+            [binary, "--background", "--factory-startup", "--python-expr", probe],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=180,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0 and b"CAGESKIN_GPU_PROBE_OK" in (proc.stdout or b"")
+
+
 def test_7_bind_rigid_operator_and_eevee() -> None:
     print("Suite 7: CAGESKIN_OT_bind_rigid_islands (Edit/Pose Mode), Cleanup & EEVEE Check")
     reset_scene()
@@ -816,12 +862,13 @@ def test_7_bind_rigid_operator_and_eevee() -> None:
         f"bones={helmet_bones}, min={min(helmet_ws) if helmet_ws else 0}",
     )
 
-    # EEVEE visual render smoke check with Blender 4.2 fallback
+    # EEVEE visual render smoke check (identifier and GPU availability vary per host)
     scene = bpy.context.scene
-    try:
-        scene.render.engine = "BLENDER_EEVEE"
-    except TypeError:
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
+    engine = eevee_engine_id()
+    if not engine or not gpu_render_available():
+        print(f"SKIP: EEVEE render not available on this host (engine={engine or 'none'})")
+        return
+    scene.render.engine = engine
     scene.render.resolution_x = 320
     scene.render.resolution_y = 320
     cam_data = bpy.data.cameras.new("Cam")
