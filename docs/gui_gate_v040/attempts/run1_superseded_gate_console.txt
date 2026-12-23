@@ -1,0 +1,215 @@
+GATE_DRIVER_START
+BASE=C:\Users\checc\AppData\Local\Temp\opencode\cageskin_gui\v040_20261223_230626
+ZIP=c:\Users\checc\Desktop\BLENDER ADDONS\CageSkin\dist\cageskin-0.4.0.zip
+ASSET=c:\Users\checc\Desktop\BLENDER ADDONS\FlexForge\_esperimenti\demo_hq\dl\Xbot.glb
+ROOT=c:\Users\checc\Desktop\BLENDER ADDONS\CageSkin
+--- STEP step_install ---
+BLENDER_VERSION=5.2.0 LTS OSL=release BUILD_HASH=b'fbe6228777e7'
+ZIP=c:\Users\checc\Desktop\BLENDER ADDONS\CageSkin\dist\cageskin-0.4.0.zip exists=True
+ASSET=c:\Users\checc\Desktop\BLENDER ADDONS\FlexForge\_esperimenti\demo_hq\dl\Xbot.glb exists=True
+EXTENSION_INSTALL result={'FINISHED'}
+ADDON_MODULE=bl_ext.user_default.cageskin
+INSTALL_METHOD=extension_install_file
+ADDON_VERSION=0.4.0 MANIFEST_VERSION=0.4.0 BLENDER_MIN=4.2.0 ADDON_FILE=C:\Users\checc\AppData\Local\Temp\opencode\cageskin_gui\v040_20261223_230626\extensions\user_default\cageskin\__init__.py
+CHECK OK   addon_enabled :: module=bl_ext.user_default.cageskin method=extension_install_file scene_prop=True
+CHECK OK   panel_registered :: class=<class 'bl_ext.user_default.cageskin.cageskin_ui.CAGESKIN_PT_main'> bl_category=CageSkin space=VIEW_3D
+--- STEP step_panel ---
+Warning: 2 × Draw window and swap: 4.6995 ms, average: 2.34975000 ms
+Warning: 2 × Draw window and swap: 11.3432 ms, average: 5.67160000 ms
+CHECK OK   sidebar_panel_category :: active_panel_category='CageSkin'
+CHECK OK   panel_draw_no_error :: items=39 error=none
+--- STEP step_scene ---
+23:06:38 | INFO: Data are loaded, start creating Blender stuff
+23:06:38 | INFO: Blender create Mesh node Mesh
+23:06:38 | INFO: Blender create Mesh node Mesh.001
+23:06:39 | INFO: glTF import finished in 0.19s
+ASSET_IMPORTED file=Xbot.glb dt=0.31s
+IMPORT arm=Armature bones=67 deform=67 parts=['Beta_Joints', 'Beta_Surface']
+SCENE mesh=Xbot_GateMesh verts=28374 polys=49112 uv_layers=['UVMap'] vgroups=0
+CHECK OK   scene_real_asset :: verts=28374 polys=49112 uv=['UVMap'] deform_bones=67
+VIEW_MAXIMIZED ok
+UV_BASELINE keys=147336 layers=['UVMap']
+VIEW_FRAME center=(-0.0, -0.017, 0.901) size=1.809
+Warning: 2 × Draw window and swap: 15.3475 ms, average: 7.67375000 ms
+Warning: 2 × Draw window and swap: 17.8111 ms, average: 8.90555000 ms
+Warning: 2 × Draw window and swap: 9.0128 ms, average: 4.50640000 ms
+Warning: 2 × Draw window and swap: 9.0712 ms, average: 4.53560000 ms
+--- STEP step_audit ---
+Info: CageSkin Audit: HIGH (Bone Heat likely fails - use CageSkin Proxy)
+OP audit id=cageskin.audit_mesh result={'FINISHED'} dt=0.13s error=none
+   last_status=''
+   orphans=28374 max_influences=0 uv_delta=n/a
+AUDIT_SUMMARY='Verts: 28,374 | Faces: 49,112\nNon-manifold edges: 7,366 | Zero-area: 0\nIslands: 94 (dust: 0, 0 faces)\nUV layers: 1 | Materials: 2\nRisk: HIGH (Bone Heat likely fails - use CageSkin Proxy)\nProtected parts: 42 | Rigid accessories: 51\nUnapplied transforms: scale\nDeform bones: 67 (outside bbox: 67)'
+CHECK OK   audit_finished :: result={'FINISHED'} error=none summary_len=294
+--- STEP step_clean ---
+Info: Cleaned: -0 dust (0 faces), kept 93 small, -0 zero-area, -0 loose.
+OP clean id=cageskin.clean_mesh result={'FINISHED'} dt=0.40s error=none
+   last_status='Cleaned: -0 dust (0 faces), kept 93 small, -0 zero-area, -0 loose.'
+   orphans=28374 max_influences=0 uv_delta=0.000000
+CHECK OK   clean_finished :: result={'FINISHED'} status='Cleaned: -0 dust (0 faces), kept 93 small, -0 zero-area, -0 loose.'
+--- STEP step_proxy_skin ---
+Info: Skinned (BONE_HEAT_PROXY, proxy 5,136, rigid=51, pruned=580) | orphans=0 | maxW=4
+OP proxy_skin id=cageskin.proxy_skin result={'FINISHED'} dt=1.14s error=none
+   last_status='Skinned (BONE_HEAT_PROXY, proxy 5,136, rigid=51, pruned=580) | orphans=0 | maxW=4'
+   orphans=0 max_influences=4 uv_delta=0.000000
+CHECK OK   proxy_skin_finished :: result={'FINISHED'} orphans=0 max_influences=4 modifiers=['ARMATURE']
+--- STEP step_weight_qa ---
+Info: Weight QA: rescued 0/0, orphans=0, maxW=4, norm=0
+OP weight_qa id=cageskin.weight_qa result={'FINISHED'} dt=0.36s error=none
+   last_status='Weight QA: rescued 0/0, orphans=0, maxW=4, norm=0'
+   orphans=0 max_influences=4 uv_delta=0.000000
+CHECK OK   weight_qa_finished :: result={'FINISHED'} orphans=0 max_influences=4
+--- STEP step_pose_qa ---
+Info: Pose QA: spikes 1270->0, fixed 3681, stretch 2.14x
+OP pose_qa id=cageskin.pose_spike_qa result={'FINISHED'} dt=2.32s error=none
+   last_status='Pose QA: spikes 1270->0, fixed 3681, stretch 2.14x'
+   orphans=0 max_influences=4 uv_delta=0.000000
+POSE_QA_SUMMARY='Pose QA (10 poses, 13 bones)\nSpikes: 1270 -> 0 (fixed 3681)\nMax stretch: 32.16x -> 2.14x'
+CHECK OK   pose_qa_finished :: result={'FINISHED'} spikes_after=0 summary='Pose QA (10 poses, 13 bones)\nSpikes: 1270 -> 0 (fixed 3681)\nMax stretch: 32.16x -> 2.14x'
+--- STEP step_heatmap_on ---
+Info: Heatmap ON: orphans=0, over=0, valid=28374
+OP heatmap_on id=cageskin.toggle_heatmap result={'FINISHED'} dt=0.04s error=none
+   last_status='Heatmap ON: orphans=0, over=0, valid=28374'
+   orphans=0 max_influences=4 uv_delta=n/a
+CHECK OK   heatmap_on_finished :: result={'FINISHED'} attribute_present=True
+--- STEP step_heatmap_off ---
+Info: Heatmap OFF: orphans=0, over=0, valid=28374
+OP heatmap_off id=cageskin.toggle_heatmap result={'FINISHED'} dt=0.03s error=none
+   last_status='Heatmap OFF: orphans=0, over=0, valid=28374'
+   orphans=0 max_influences=4 uv_delta=n/a
+CHECK OK   heatmap_off_finished :: result={'FINISHED'} attribute_present=False
+--- STEP step_preset_hunyuan_rodin ---
+Info: Preset applied: Hunyuan / Rodin Static
+OP preset_hunyuan_rodin id=cageskin.apply_preset result={'FINISHED'} dt=0.00s error=none
+   last_status='Preset applied: Hunyuan / Rodin Static'
+   orphans=0 max_influences=4 uv_delta=n/a
+PRESET_STATE HUNYUAN_RODIN voxel=72 rigid=OFF high_density=False maxw=4
+CHECK OK   preset_hunyuan_rodin_applied :: result={'FINISHED'} mismatched={}
+--- STEP step_preset_meshy_tripo ---
+Info: Preset applied: Meshy / Tripo Character
+OP preset_meshy_tripo id=cageskin.apply_preset result={'FINISHED'} dt=0.00s error=none
+   last_status='Preset applied: Meshy / Tripo Character'
+   orphans=0 max_influences=4 uv_delta=n/a
+PRESET_STATE MESHY_TRIPO voxel=64 rigid=AUTO high_density=False maxw=4
+CHECK OK   preset_meshy_tripo_applied :: result={'FINISHED'} mismatched={}
+--- STEP step_preset_high_density ---
+Info: Preset applied: High-Density Sculpt (150k+)
+OP preset_high_density id=cageskin.apply_preset result={'FINISHED'} dt=0.00s error=none
+   last_status='Preset applied: High-Density Sculpt (150k+)'
+   orphans=0 max_influences=4 uv_delta=n/a
+PRESET_STATE HIGH_DENSITY_SCULPT voxel=80 rigid=AUTO high_density=True maxw=4
+CHECK OK   preset_high_density_applied :: result={'FINISHED'} mismatched={}
+--- STEP step_verify_ops ---
+STATUS_FINAL last_status='Preset applied: High-Density Sculpt (150k+)'
+AUDIT_FINAL='Verts: 28,374 | Faces: 49,112\nNon-manifold edges: 7,366 | Zero-area: 0\nIslands: 94 (dust: 0, 0 faces)\nUV layers: 1 | Materials: 2\nRisk: HIGH (Bone Heat likely fails - use CageSkin Proxy)\nProtected parts: 42 | Rigid accessories: 51\nUnapplied transforms: scale\nDeform bones: 67 (outside bbox: 67)'
+POSE_QA_FINAL='Heatmap: OFF (__CageSkin_Heatmap)\nOrphans: 0 | Over-cap: 0 | Valid: 28374'
+MESH_FINAL verts=28374 polys=49112 orphans=0 max_influences=4
+UV_LAYERS_FINAL=['UVMap'] uv_keys=147336
+UV_DELTA_TOTAL=0.000000
+CHECK OK   uv_preserved_total :: delta=0.0
+CHECK OK   heatmap_attribute_clean :: attr=[]
+--- STEP step_edit_mode ---
+Info: CageSkin Audit: HIGH (Bone Heat likely fails - use CageSkin Proxy)
+EDIT_MODE op=cageskin.audit_mesh mode_before=EDIT_MESH result={'FINISHED'} mode_after=OBJECT error=none
+CHECK OK   edit_mode_operator :: mode_before=EDIT_MESH result={'FINISHED'} error=none
+Warning: 2 × Draw window and swap: 12.1519 ms, average: 6.07595000 ms
+--- STEP step_pose_mode ---
+Info: Weight QA: rescued 0/0, orphans=0, maxW=4, norm=0
+POSE_MODE op=cageskin.weight_qa mode_before=POSE result={'FINISHED'} orphans=0 max_influences=4 error=none
+CHECK OK   pose_mode_operator :: mode_before=POSE result={'FINISHED'} error=none
+Warning: 2 × Draw window and swap: 10.4896 ms, average: 5.24480000 ms
+--- STEP step_lang_probe ---
+Avviso: 2 × Draw window and swap: 10.5567 ms, average: 5.27835000 ms
+UI_PROBE lang=it view_language=it_IT flagged=0 checked=46 widest_px=146.0 flags=[]
+CHECK OK   ui_probe_it :: flagged=0 checked=46 widest_px=146.0
+Warning: 2 × Draw window and swap: 9.7284 ms, average: 4.86420000 ms
+UI_PROBE lang=en view_language=en_US flagged=0 checked=46 widest_px=154.0 flags=[]
+CHECK OK   ui_probe_en :: flagged=0 checked=46 widest_px=154.0
+Warning: 2 × Draw window and swap: 9.2912 ms, average: 4.64560000 ms
+Warning: 2 × Draw window and swap: 9.1226 ms, average: 4.56130000 ms
+--- STEP step_shots_lang ---
+Warning: 2 × Draw window and swap: 10.2387 ms, average: 5.11935000 ms
+Warning: 2 × Draw window and swap: 9.1458 ms, average: 4.57290000 ms
+Warning: 3 × Draw window and swap: 13.3330 ms, average: 4.44433333 ms
+Warning: 2 × Draw window and swap: 9.0611 ms, average: 4.53055000 ms
+SHOT name=view3d_en file=view3d_en.png size=3840x1925 std=45.83 sidebar_w=561 area=3840x1925
+CHECK OK   shot_sidebar_en :: file=view3d_en.png size=3840x1925 std=45.83
+Avviso: 2 × Draw window and swap: 14.0581 ms, average: 7.02905000 ms
+Avviso: 2 × Draw window and swap: 11.6314 ms, average: 5.81570000 ms
+Avviso: 3 × Draw window and swap: 17.8988 ms, average: 5.96626667 ms
+Avviso: 2 × Draw window and swap: 12.5053 ms, average: 6.25265000 ms
+SHOT name=view3d_it file=view3d_it.png size=3840x1925 std=45.86 sidebar_w=561 area=3840x1925
+CHECK OK   shot_sidebar_it :: file=view3d_it.png size=3840x1925 std=45.86
+Warning: 2 × Draw window and swap: 10.6060 ms, average: 5.30300000 ms
+Warning: 2 × Draw window and swap: 9.4785 ms, average: 4.73925000 ms
+Warning: 2 × Draw window and swap: 9.1261 ms, average: 4.56305000 ms
+--- STEP step_pose_shot ---
+POSE_TARGETS=['mixamorig:LeftArm', 'mixamorig:RightArm'] spine=mixamorig:Spine
+POSE_VISUAL angle=45 edges=77351/77351 diag=257.582 max_stretch=2.044 reported_max=2.044 p999=1.382 spike_vertices=0 threshold=3.0
+Warning: 2 × Draw window and swap: 12.3688 ms, average: 6.18440000 ms
+CHECK OK   pose_visual_no_spike :: angle=45 spike_vertices=0 max_stretch=2.044 threshold=3.0
+POSE_VISUAL angle=62 edges=77351/77351 diag=257.582 max_stretch=2.435 reported_max=2.435 p999=1.540 spike_vertices=0 threshold=3.0
+POSE_VISUAL_OBSERVATION angle=62 spike_vertices=0 max_stretch=2.435 (not a gate criterion: harsher than the add-on protocol)
+Warning: 3 × Draw window and swap: 17.2497 ms, average: 5.74990000 ms
+Warning: 2 × Draw window and swap: 9.3909 ms, average: 4.69545000 ms
+SHOT name=viewport_pose file=viewport_pose.png size=3840x1925 std=44.71 sidebar_w=561 area=3840x1925
+CHECK OK   shot_viewport_pose :: file=viewport_pose.png size=3840x1925 std=44.71
+Warning: 2 × Draw window and swap: 13.9029 ms, average: 6.95145000 ms
+--- STEP step_cycle ---
+CYCLE 1 disabled=False enabled=True scene_prop=True
+CYCLE 2 disabled=False enabled=True scene_prop=True
+CYCLE 3 disabled=False enabled=True scene_prop=True
+CHECK OK   disable_enable_cycle_3x :: tracebacks=0
+Warning: 2 × Draw window and swap: 9.7908 ms, average: 4.89540000 ms
+Warning: 2 × Draw window and swap: 9.1588 ms, average: 4.57940000 ms
+CHECK OK   panel_after_cycle :: category_ok=True items=57 error=none
+Info: CageSkin Audit: HIGH (Bone Heat likely fails - use CageSkin Proxy)
+OP post_cycle_audit id=cageskin.audit_mesh result={'FINISHED'} dt=0.12s error=none
+   last_status='Weight QA: rescued 0/0, orphans=0, maxW=4, norm=0'
+   orphans=0 max_influences=4 uv_delta=n/a
+CHECK OK   operator_after_cycle :: result={'FINISHED'} error=none
+Warning: 2 × Draw window and swap: 10.2427 ms, average: 5.12135000 ms
+SHOT name=view3d_after_cycle file=view3d_after_cycle.png size=3840x1925 std=45.83 sidebar_w=561 area=3840x1925
+SHOT_AFTER_CYCLE file=view3d_after_cycle.png size=3840x1925 std=45.83
+--- STEP step_finish ---
+CHECK OK   no_python_traceback :: tracebacks_in_capture=0
+CONSOLE_WARNING_LINES n=25 sample=['Warning: 2 × Draw window and swap: 4.6995 ms, average: 2.34975000 ms', 'Warning: 2 × Draw window and swap: 11.3432 ms, average: 5.67160000 ms', 'Warning: 2 × Draw window and swap: 15.3475 ms, average: 7.67375000 ms', 'Warning: 2 × Draw window and swap: 17.8111 ms, average: 8.90555000 ms', 'Warning: 2 × Draw window and swap: 9.0128 ms, average: 4.50640000 ms', 'Warning: 2 × Draw window and swap: 9.0712 ms, average: 4.53560000 ms']
+CHECK FAIL no_console_warning :: n=25
+GATE_STEPS_BEGIN
+  OK   addon_enabled :: module=bl_ext.user_default.cageskin method=extension_install_file scene_prop=True
+  OK   panel_registered :: class=<class 'bl_ext.user_default.cageskin.cageskin_ui.CAGESKIN_PT_main'> bl_category=CageSkin space=VIEW_3D
+  OK   sidebar_panel_category :: active_panel_category='CageSkin'
+  OK   panel_draw_no_error :: items=39 error=none
+  OK   scene_real_asset :: verts=28374 polys=49112 uv=['UVMap'] deform_bones=67
+  OK   audit_finished :: result={'FINISHED'} error=none summary_len=294
+  OK   clean_finished :: result={'FINISHED'} status='Cleaned: -0 dust (0 faces), kept 93 small, -0 zero-area, -0 loose.'
+  OK   proxy_skin_finished :: result={'FINISHED'} orphans=0 max_influences=4 modifiers=['ARMATURE']
+  OK   weight_qa_finished :: result={'FINISHED'} orphans=0 max_influences=4
+  OK   pose_qa_finished :: result={'FINISHED'} spikes_after=0 summary='Pose QA (10 poses, 13 bones)\nSpikes: 1270 -> 0 (fixed 3681)\nMax stretch: 32.16x -> 2.14x'
+  OK   heatmap_on_finished :: result={'FINISHED'} attribute_present=True
+  OK   heatmap_off_finished :: result={'FINISHED'} attribute_present=False
+  OK   preset_hunyuan_rodin_applied :: result={'FINISHED'} mismatched={}
+  OK   preset_meshy_tripo_applied :: result={'FINISHED'} mismatched={}
+  OK   preset_high_density_applied :: result={'FINISHED'} mismatched={}
+  OK   uv_preserved_total :: delta=0.0
+  OK   heatmap_attribute_clean :: attr=[]
+  OK   edit_mode_operator :: mode_before=EDIT_MESH result={'FINISHED'} error=none
+  OK   pose_mode_operator :: mode_before=POSE result={'FINISHED'} error=none
+  OK   ui_probe_it :: flagged=0 checked=46 widest_px=146.0
+  OK   ui_probe_en :: flagged=0 checked=46 widest_px=154.0
+  OK   shot_sidebar_en :: file=view3d_en.png size=3840x1925 std=45.83
+  OK   shot_sidebar_it :: file=view3d_it.png size=3840x1925 std=45.86
+  OK   pose_visual_no_spike :: angle=45 spike_vertices=0 max_stretch=2.044 threshold=3.0
+  OK   shot_viewport_pose :: file=viewport_pose.png size=3840x1925 std=44.71
+  OK   disable_enable_cycle_3x :: tracebacks=0
+  OK   panel_after_cycle :: category_ok=True items=57 error=none
+  OK   operator_after_cycle :: result={'FINISHED'} error=none
+  OK   no_python_traceback :: tracebacks_in_capture=0
+  FAIL no_console_warning :: n=25
+GATE_STEPS_END
+GATE_LOG=C:\Users\checc\AppData\Local\Temp\opencode\cageskin_gui\v040_20261223_230626\evidence\gate_log.txt
+GUI_GATE_RISULTATO passati=29 falliti=1 totale=30
+GATE_END
+00:13.672  blend            | Saved session recovery to "C:\Users\checc\AppData\Local\Temp\quit.blend"
+
+Blender quit
