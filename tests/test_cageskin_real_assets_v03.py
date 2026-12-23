@@ -3,8 +3,10 @@
 Runs the full Phase 2 workflow:
     clean -> proxy_skin -> detect_and_fix_pose_spikes -> smooth_deform_weights
     -> check_or_symmetrize_weights(CHECK) -> toggle_weight_heatmap(ON/OFF)
-on real .glb assets in:
-    c:\\Users\\checc\\Desktop\\BLENDER ADDONS\\FlexForge\\_esperimenti\\demo_hq\\dl\\
+on real .glb assets. The folder is read from CAGESKIN_REAL_ASSETS_DIR (default:
+the local FlexForge demo folder); when it or one of the assets is missing the
+suite prints a SKIP line and still exits 0 with a zero-count verdict, so CI stays
+green without the .glb files.
 
 Run with:
     blender --background --factory-startup --python tests/test_cageskin_real_assets_v03.py
@@ -39,7 +41,11 @@ from cageskin.cageskin_proxy_skin import proxy_skin_mesh  # noqa: E402
 from cageskin.cageskin_weight_qa import inspect_weights  # noqa: E402
 
 
-DL_DIR = r"c:\Users\checc\Desktop\BLENDER ADDONS\FlexForge\_esperimenti\demo_hq\dl"
+DL_DIR = os.environ.get(
+    "CAGESKIN_REAL_ASSETS_DIR",
+    r"c:\Users\checc\Desktop\BLENDER ADDONS\FlexForge\_esperimenti\demo_hq\dl",
+)
+REQUIRED_ASSETS = ("readyplayer_me.glb", "soldier.glb", "Michelle.glb", "Xbot.glb")
 
 PASSED = 0
 FAILED = 0
@@ -303,8 +309,21 @@ def print_table() -> None:
         )
 
 
+def missing_real_assets() -> list[str]:
+    return [name for name in REQUIRED_ASSETS if not os.path.isfile(os.path.join(DL_DIR, name))]
+
+
 def main() -> int:
     cageskin.register()
+
+    missing = missing_real_assets()
+    if missing:
+        print(f"SKIP: real assets not available in {DL_DIR} (missing: {', '.join(missing)})")
+        print("Set CAGESKIN_REAL_ASSETS_DIR to the folder holding the .glb assets to run this suite.")
+        total = PASSED + FAILED
+        print(f"\nREAL_ASSETS_V03_RISULTATO passati={PASSED} falliti={FAILED} totale={total} skipped=1")
+        return 0
+
     _run_v03_workflow("readyplayer_me (joined)", "readyplayer_me.glb", join_parts=True, rigid_part_names=("EyeLeft", "EyeRight"))
     _run_v03_workflow("soldier (joined)", "soldier.glb", keep_mesh_names={"vanguard_Mesh", "vanguard_visor"}, join_parts=True, rigid_part_names=("vanguard_visor",))
     _run_v03_workflow("Michelle (Ch03)", "Michelle.glb", join_parts=False)
