@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 import numpy as np
 
+from .cageskin_i18n import format_message, localized_risk
 from .cageskin_islands import classify_islands, segment_mesh_islands
 
 
@@ -38,17 +39,38 @@ class MeshAuditReport:
     protected_small_count: int = 0
     rigid_accessory_count: int = 0
 
-    def to_summary_lines(self) -> list[str]:
+    def to_summary_lines(self, lang: Optional[str] = None) -> list[str]:
+        """Localized multi-line summary (EN tokens stay byte-identical to v0.1)."""
         lines = [
-            f"Verts: {self.vert_count:,} | Faces: {self.face_count:,}",
-            f"Non-manifold edges: {self.non_manifold_edges:,} | Zero-area: {self.zero_area_faces:,}",
-            f"Islands: {self.island_count} (dust: {self.dust_island_count}, {self.dust_face_count} faces)",
-            f"UV layers: {self.uv_layer_count} | Materials: {self.material_count}",
-            f"Risk: {self.bone_heat_risk}",
+            format_message(
+                "sum.verts_faces", lang, verts=f"{self.vert_count:,}", faces=f"{self.face_count:,}"
+            ),
+            format_message(
+                "sum.nonmanifold",
+                lang,
+                edges=f"{self.non_manifold_edges:,}",
+                zero=f"{self.zero_area_faces:,}",
+            ),
+            format_message(
+                "sum.islands",
+                lang,
+                islands=self.island_count,
+                dust=self.dust_island_count,
+                dust_faces=self.dust_face_count,
+            ),
+            format_message(
+                "sum.uv_materials", lang, uv=self.uv_layer_count, mats=self.material_count
+            ),
+            format_message("sum.risk", lang, risk=localized_risk(self.bone_heat_risk, lang)),
         ]
         if self.protected_small_count > 0 or self.rigid_accessory_count > 0:
             lines.append(
-                f"Protected parts: {self.protected_small_count} | Rigid accessories: {self.rigid_accessory_count}"
+                format_message(
+                    "sum.protected",
+                    lang,
+                    protected=self.protected_small_count,
+                    rigid=self.rigid_accessory_count,
+                )
             )
         if self.unapplied_scale or self.unapplied_rotation:
             flags = []
@@ -56,10 +78,15 @@ class MeshAuditReport:
                 flags.append("scale")
             if self.unapplied_rotation:
                 flags.append("rotation")
-            lines.append(f"Unapplied transforms: {', '.join(flags)}")
+            lines.append(format_message("sum.transforms", lang, flags=", ".join(flags)))
         if self.deform_bone_count > 0:
             lines.append(
-                f"Deform bones: {self.deform_bone_count} (outside bbox: {self.bones_outside_bbox})"
+                format_message(
+                    "sum.bones",
+                    lang,
+                    bones=self.deform_bone_count,
+                    outside=self.bones_outside_bbox,
+                )
             )
         return lines
 

@@ -15,7 +15,10 @@ SUITES=(
   test_cageskin_real_assets_v02.py
   test_cageskin_v03_pose_qa.py
   test_cageskin_real_assets_v03.py
+  test_cageskin_v04_presets_i18n.py
   test_cageskin_v04_presets_synergy_i18n.py
+  test_cageskin_v10_gate_fixes.py
+  test_cageskin_v10_engine_roundtrip.py
 )
 
 for name in "${SUITES[@]}"; do

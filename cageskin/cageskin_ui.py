@@ -302,6 +302,11 @@ class CAGESKIN_PT_main(bpy.types.Panel):
             depress=heatmap_on,
         )
 
+        if props.last_heatmap_summary:
+            col = box.column(align=True)
+            for line in _wrap_lines(props.last_heatmap_summary, width=WRAP_CHARS):
+                col.label(text=line)
+
         if props.last_pose_qa_summary:
             col = box.column(align=True)
             for line in _wrap_lines(props.last_pose_qa_summary, width=WRAP_CHARS):

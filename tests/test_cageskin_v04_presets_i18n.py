@@ -212,12 +212,12 @@ def make_high_density_sculpt(
 def test_1_version_manifest_and_register() -> None:
     print("Suite 1: v0.4.0 Metadata, Manifest & Register/Unregister")
     cageskin.register()
-    check("bl_info version == (0, 4, 0)", cageskin.bl_info.get("version") == (0, 4, 0), str(cageskin.bl_info.get("version")))
+    check("bl_info version == (1, 0, 0)", cageskin.bl_info.get("version") == (1, 0, 0), str(cageskin.bl_info.get("version")))
 
     manifest_path = os.path.join(REPO_ROOT, "cageskin", "blender_manifest.toml")
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest_txt = f.read()
-    check('manifest version = "0.4.0"', 'version = "0.4.0"' in manifest_txt, manifest_txt)
+    check('manifest version = "1.0.0"', 'version = "1.0.0"' in manifest_txt, manifest_txt)
 
     reset_scene()
     props = bpy.context.scene.cageskin

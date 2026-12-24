@@ -200,7 +200,7 @@ def make_dense_mesh(
 
 def test_1_presets_definition() -> None:
     print("1. Version, manifest and preset tables", flush=True)
-    check("bl_info version is (0, 4, 0)", cageskin.bl_info.get("version") == (0, 4, 0), str(cageskin.bl_info.get("version")))
+    check("bl_info version is (1, 0, 0)", cageskin.bl_info.get("version") == (1, 0, 0), str(cageskin.bl_info.get("version")))
     check(
         "bl_info declares Blender 4.2 minimum",
         cageskin.bl_info.get("blender") == (4, 2, 0),
@@ -213,7 +213,7 @@ def test_1_presets_definition() -> None:
         with open(manifest_path, "r", encoding="utf-8") as handle:
             manifest = handle.read()
     check("blender_manifest.toml exists", bool(manifest), manifest_path)
-    check('manifest version is "0.4.0"', 'version = "0.4.0"' in manifest)
+    check('manifest version is "1.0.0"', 'version = "1.0.0"' in manifest)
     check("manifest license is GPL-3.0-or-later", 'SPDX:GPL-3.0-or-later' in manifest)
     check("manifest blender_version_min is 4.2.0", 'blender_version_min = "4.2.0"' in manifest)
     check("manifest id is cageskin", 'id = "cageskin"' in manifest)

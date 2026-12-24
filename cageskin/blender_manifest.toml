@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "cageskin"
-version = "0.4.0"
+version = "1.0.0"
 name = "CageSkin"
 tagline = "Rescue failed weights on AI meshes without losing UVs"
 maintainer = "Pierfrancesco Diodato <pierofra@users.noreply.github.com>"

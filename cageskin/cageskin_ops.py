@@ -7,7 +7,7 @@ from bpy.props import EnumProperty
 
 from .cageskin_audit import audit_mesh
 from .cageskin_clean import clean_ai_mesh
-from .cageskin_i18n import tr
+from .cageskin_i18n import localized_risk, tr
 from .cageskin_islands import bind_rigid_islands, classify_islands, segment_mesh_islands
 from .cageskin_pose_qa import (
     HEATMAP_ATTR_NAME,
@@ -81,7 +81,8 @@ class CAGESKIN_OT_audit(bpy.types.Operator):
             dust_volume_ratio=props.dust_volume_ratio,
         )
         props.last_audit_summary = "\n".join(report.to_summary_lines())
-        self.report({"INFO"}, tr("msg.audit_done").format(risk=report.bone_heat_risk))
+        props.last_status = tr("msg.audit_done").format(risk=localized_risk(report.bone_heat_risk))
+        self.report({"INFO"}, props.last_status)
         return {"FINISHED"}
 
 
@@ -541,7 +542,7 @@ class CAGESKIN_OT_toggle_heatmap(bpy.types.Operator):
             return {"CANCELLED"}
 
         state_txt = tr("state.on") if res.active else tr("state.off")
-        props.last_pose_qa_summary = tr("msg.heatmap_summary").format(
+        props.last_heatmap_summary = tr("msg.heatmap_summary").format(
             state=state_txt,
             attr=HEATMAP_ATTR_NAME,
             orphans=res.orphan_verts,

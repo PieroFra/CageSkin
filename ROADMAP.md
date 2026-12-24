@@ -14,6 +14,14 @@ Verified `v0.4.0` (`2026-12-23`):
 - Chunked BVHTree transfer on `117,900` tris with shape keys: `232.8 ms` → `141.2 ms` (`1.65x`, 5.2) and `196.0 ms` → `169.3 ms` (`1.16x`, 5.3) versus the `v0.3.0` scalar loop (interleaved A/B runs, min of 3).
 - Official Extension package `cageskin-0.4.0.zip` built and validated; isolated install verified in a temporary `BLENDER_USER_CONFIG`.
 
+Verified `v1.0.0` (`2026-12-24`, Phase 4, local release prep):
+- `571/571` headless checks passed (`0` failures) on Blender `4.2.23 LTS`, `5.2.0 LTS` **and** `5.3.1` with the local perf budget at its default (`1.5 s`):
+  `35` MVP + `17` bug-hunt/stress + `69` islands/anti-bleed + `35` real assets v0.2 + `98` pose QA + `23` real assets v0.3 + `47` presets/i18n + `160` presets/synergy/i18n + `54` gate fixes + `33` engine round trip.
+- GUI-gate discrepancies closed: localized audit summary (`Vertici:`, `Rischio: ALTO (...)`) with EN tokens byte-identical, localized `rigid_island_mode` / `mirror_mode` labels with frozen identifiers, dedicated `last_heatmap_summary` (the Pose QA result is no longer overwritten), `Audit` writes `last_status`. `ui_probe` still `flagged=0` in EN and IT.
+- Engine round trip on a synthetic multi-part character (`13` shells, `11` deform bones): `.glb` and `.fbx` re-imported with UV delta `0.000000`, `0` orphans, `<= 4` influences, `11` deform groups == `11` deform bones, `0` pose spikes (`1.80x` max stretch). Godot 4.3 headless: `ENGINE_CHECK_OK | engine=4.3-stable | bones=11 | seg_bones=11 | meshes=1`.
+- Before/After benchmark (`docs/benchmarks_v100.md`): on the real `Xbot` asset native `Automatic Weights` leaves `3,610` orphans and `218` pose spikes (`15.64x`), CageSkin delivers `0` / `0` / `1.58x` / UV `0.0`; on a `120,344`-triangle dense non-manifold mesh native binds nothing (`60,254` orphans) while CageSkin binds every vertex in `1.08 s`.
+- Official Extension package `cageskin-1.0.0.zip` built and validated; isolated `extension install-file` verified in a temporary `BLENDER_USER_CONFIG`.
+
 ---
 
 ## Phase 1 — `v0.2.0`: Rigid Island Binding & Accessory Protection
@@ -52,13 +60,13 @@ Verified `v0.4.0` (`2026-12-23`):
    - `ui_probe` / `ui_probe_report` measure every visible label with `blf.dimensions` against the Sidebar budget and flag missing translations, unresolved placeholders and over-wide labels.
 - **Verified:** `RISULTATO passati=160 falliti=0 totale=160` on Blender `5.2.0 LTS` and `5.3.1`; `ui_probe` `flagged=0` in EN and IT; all presets exercised on a `117,900`-triangle stress mesh inside the `1.5 s` budget.
 
-## Phase 4 — `v1.0.0`: Production Release & Blender Extensions Launch
+## Phase 4 — `v1.0.0`: Production Release & Blender Extensions Launch — **DELIVERED (local)**
 **Goal:** Ship `CageSkin v1.0.0` as the first free GPL AI-Mesh RigPrep add-on on `extensions.blender.org`.
-1. **Full Pre-Publish Gate:**
-   - Deep bug hunt on real downloaded Hunyuan3D / Tripo / Meshy `.glb` assets (non-manifold, multi-material, packed PBR textures).
-   - Before/After benchmark table (`Blender Native Automatic Weights` = FAIL vs `CageSkin` = PASS, UV delta `0.0`, glTF round-trip in Godot 4.3 + Unity).
-   - Blender `4.2 LTS`, `5.2 LTS`, and `5.3` matrix + real Blender 5.2 GUI gate (disable/enable cycle, zero console warnings).
-2. **Distribution & Marketing:**
-   - GitHub repo `PieroFra/CageSkin` with CI workflow, `v1.0.0` release ZIP + `SHA256.txt`, GIF/video demo (before: "Bone Heat Weighting: failed" -> after: 1-click posed character with intact AI textures).
-   - Submit to `extensions.blender.org`, sync `PieroFra/README.md`, publish showcase on Blender Artists and `r/blender`.
+1. **Full Pre-Publish Gate:** **DONE (local)**
+   - GUI gate findings of `v0.4.0` fixed with one regression each (`tests/test_cageskin_v10_gate_fixes.py`, `54` checks).
+   - Before/After benchmark table (`docs/benchmarks_v100.md`): `Blender Native Automatic Weights` leaves `3,610` orphans / `218` spikes / `15.64x` on `Xbot` and binds nothing on the `120k` dense mesh, while `CageSkin v1.0.0` delivers `0` orphans, `<= 4` influences, UV delta `0.0` and `0` spikes.
+   - Blender `4.2.23 LTS`, `5.2.0 LTS`, `5.3.1` matrix green (`571/571`); engine round trip in glTF, FBX and Godot 4.3 headless (`tests/test_cageskin_v10_engine_roundtrip.py`, `33` checks).
+2. **Distribution & Marketing:** **PENDING (maintainer)**
+   - `v1.0.0` release ZIP + `SHA256.txt` built and verified locally (`dist/`); GitHub release, `PieroFra/README.md` sync, Blender Extensions submission, Blender Artists and `r/blender` showcases are maintainer actions.
+
 

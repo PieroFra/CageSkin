@@ -13,6 +13,7 @@ from bpy.props import (
 )
 
 from . import (
+    cageskin_enums,
     cageskin_i18n,
     cageskin_ops,
     cageskin_presets,
@@ -23,7 +24,7 @@ from . import (
 bl_info = {
     "name": "CageSkin",
     "author": "Pierfrancesco Diodato",
-    "version": (0, 4, 0),
+    "version": (1, 0, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > CageSkin",
     "description": "Clean AI meshes, rescue failed automatic weights, and transfer skinning without losing UVs",
@@ -158,20 +159,8 @@ class CAGESKIN_Properties(bpy.types.PropertyGroup):
     )
     rigid_island_mode: EnumProperty(
         name="Rigid Islands",
-        items=[
-            (
-                "AUTO",
-                "Auto Accessories",
-                "Bind detached rigid accessories uniformly (1.0) to nearest bone",
-            ),
-            (
-                "ALL_SECONDARY",
-                "All Secondary Rigid",
-                "Bind all non-main islands uniformly (1.0) to nearest bone",
-            ),
-            ("OFF", "Off (All Soft)", "Skin all islands softly"),
-        ],
-        default="AUTO",
+        items=cageskin_enums.rigid_island_enum_items,
+        default=0,  # AUTO
     )
     anti_bleed: BoolProperty(
         name="Anti-Bleed Guard",
@@ -224,13 +213,8 @@ class CAGESKIN_Properties(bpy.types.PropertyGroup):
     )
     mirror_mode: EnumProperty(
         name="Symmetry",
-        items=[
-            ("CHECK", "Check Only", "Inspect L/R weight asymmetry without modifying weights"),
-            ("AVERAGE", "Average L/R", "Average mirrored L/R weights across symmetric vertices"),
-            ("L_TO_R", "Copy +X to -X", "Copy left (+X) weights onto right (-X) vertices"),
-            ("R_TO_L", "Copy -X to +X", "Copy right (-X) weights onto left (+X) vertices"),
-        ],
-        default="AVERAGE",
+        items=cageskin_enums.mirror_mode_enum_items,
+        default=1,  # AVERAGE
     )
     mirror_tolerance: FloatProperty(
         name="Mirror Tol",
@@ -241,6 +225,7 @@ class CAGESKIN_Properties(bpy.types.PropertyGroup):
         description="Max vertex matching distance for L/R symmetry (0.0 = Auto)",
     )
     last_pose_qa_summary: StringProperty(name="Pose QA Summary", default="")
+    last_heatmap_summary: StringProperty(name="Heatmap Summary", default="")
 
 
 CLASSES = (

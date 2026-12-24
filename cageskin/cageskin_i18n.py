@@ -38,6 +38,34 @@ _I18N: dict[str, dict[str, str]] = {
         "prop.smooth_iterations": "Smooth Steps",
         "prop.smooth_factor": "Smooth Factor",
         "prop.mirror_mode": "Symmetry",
+        # Enum items (matched to cageskin_enums.py keys)
+        "enum.rigid.auto": "Auto Accessories",
+        "enum.rigid.secondary": "All Secondary Rigid",
+        "enum.rigid.off": "Off (All Soft)",
+        "desc.enum.rigid.auto": "Bind detached rigid accessories uniformly (1.0) to nearest bone",
+        "desc.enum.rigid.secondary": "Bind all non-main islands uniformly (1.0) to nearest bone",
+        "desc.enum.rigid.off": "Skin all islands softly",
+        "enum.mirror.check": "Check Only",
+        "enum.mirror.average": "Average L/R",
+        "enum.mirror.l_to_r": "Copy +X to -X",
+        "enum.mirror.r_to_l": "Copy -X to +X",
+        "desc.enum.mirror.check": "Inspect L/R weight asymmetry without modifying weights",
+        "desc.enum.mirror.average": "Average mirrored L/R weights across symmetric vertices",
+        "desc.enum.mirror.l_to_r": "Copy left (+X) weights onto right (-X) vertices",
+        "desc.enum.mirror.r_to_l": "Copy right (-X) weights onto left (+X) vertices",
+        # Risk levels (canonical English labels reported by the audit)
+        "risk.high": "HIGH (Bone Heat likely fails - use CageSkin Proxy)",
+        "risk.medium": "MEDIUM (Scale/density warning - CageSkin recommended)",
+        "risk.low": "LOW (Clean manifold mesh)",
+        # Audit summary lines (matched to cageskin_audit.py to_summary_lines)
+        "sum.verts_faces": "Verts: {verts} | Faces: {faces}",
+        "sum.nonmanifold": "Non-manifold edges: {edges} | Zero-area: {zero}",
+        "sum.islands": "Islands: {islands} (dust: {dust}, {dust_faces} faces)",
+        "sum.uv_materials": "UV layers: {uv} | Materials: {mats}",
+        "sum.risk": "Risk: {risk}",
+        "sum.protected": "Protected parts: {protected} | Rigid accessories: {rigid}",
+        "sum.transforms": "Unapplied transforms: {flags}",
+        "sum.bones": "Deform bones: {bones} (outside bbox: {outside})",
         # Presets (matched to cageskin_presets.py keys)
         "preset.hunyuan_rodin": "Hunyuan / Rodin Static",
         "preset.meshy_tripo": "Meshy / Tripo Character",
@@ -138,6 +166,34 @@ _I18N: dict[str, dict[str, str]] = {
         "prop.smooth_iterations": "Passi Smooth",
         "prop.smooth_factor": "Fattore Smooth",
         "prop.mirror_mode": "Simmetria",
+        # Enum items (matched to cageskin_enums.py keys)
+        "enum.rigid.auto": "Accessori Auto",
+        "enum.rigid.secondary": "Tutte Secondarie",
+        "enum.rigid.off": "Off (Morbido)",
+        "desc.enum.rigid.auto": "Vincola gli accessori rigidi staccati in modo uniforme (1.0) all'osso più vicino",
+        "desc.enum.rigid.secondary": "Vincola tutte le isole non principali in modo uniforme (1.0) all'osso più vicino",
+        "desc.enum.rigid.off": "Skinna tutte le isole in modo morbido",
+        "enum.mirror.check": "Solo Verifica",
+        "enum.mirror.average": "Media L/R",
+        "enum.mirror.l_to_r": "Copia +X a -X",
+        "enum.mirror.r_to_l": "Copia -X a +X",
+        "desc.enum.mirror.check": "Ispeziona l'asimmetria dei pesi L/R senza modificarli",
+        "desc.enum.mirror.average": "Media i pesi L/R specchiati sui vertici simmetrici",
+        "desc.enum.mirror.l_to_r": "Copia i pesi sinistri (+X) sui vertici destri (-X)",
+        "desc.enum.mirror.r_to_l": "Copia i pesi destri (-X) sui vertici sinistri (+X)",
+        # Risk levels (canonical English labels reported by the audit)
+        "risk.high": "ALTO (Bone Heat probabilmente fallisce - usa CageSkin Proxy)",
+        "risk.medium": "MEDIO (Avviso scala/densità - CageSkin consigliato)",
+        "risk.low": "BASSO (Mesh manifold pulita)",
+        # Audit summary lines (matched to cageskin_audit.py to_summary_lines)
+        "sum.verts_faces": "Vertici: {verts} | Facce: {faces}",
+        "sum.nonmanifold": "Bordi non-manifold: {edges} | Facce nulle: {zero}",
+        "sum.islands": "Isole: {islands} (polvere: {dust}, {dust_faces} facce)",
+        "sum.uv_materials": "Livelli UV: {uv} | Materiali: {mats}",
+        "sum.risk": "Rischio: {risk}",
+        "sum.protected": "Parti protette: {protected} | Accessori rigidi: {rigid}",
+        "sum.transforms": "Trasformazioni non applicate: {flags}",
+        "sum.bones": "Ossa deformanti: {bones} (fuori bbox: {outside})",
         # Presets (matched to cageskin_presets.py keys)
         "preset.hunyuan_rodin": "Hunyuan / Rodin Statico",
         "preset.meshy_tripo": "Meshy / Tripo Personaggio",
@@ -285,6 +341,23 @@ def missing_translation_keys() -> dict[str, list[str]]:
     return {
         lang: sorted(all_keys - set(table.keys())) for lang, table in _I18N.items()
     }
+
+
+# Canonical audit risk levels (always English in `MeshAuditReport.bone_heat_risk`).
+_RISK_KEYS: dict[str, str] = {
+    "HIGH": "risk.high",
+    "MEDIUM": "risk.medium",
+    "LOW": "risk.low",
+}
+
+
+def localized_risk(risk: str, lang: Optional[str] = None) -> str:
+    """Localized display text for a canonical `bone_heat_risk` value (unknown = unchanged)."""
+    level = str(risk).split(" ", 1)[0].strip().upper()
+    key = _RISK_KEYS.get(level)
+    if key is None:
+        return risk
+    return tr(key, lang)
 
 
 def format_message(key: str, lang: Optional[str] = None, **kwargs: object) -> str:
