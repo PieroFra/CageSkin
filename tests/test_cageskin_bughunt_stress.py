@@ -364,7 +364,7 @@ def test_case_e_benchmarks_and_visual_render() -> None:
     scene.collection.objects.link(light_obj)
     light_obj.rotation_euler = Euler((math.radians(50), math.radians(15), math.radians(-25)), "XYZ")
 
-    out_png = os.environ.get("CAGESKIN_RENDER_PNG", os.path.join(REPO_ROOT, "cageskin_pose_check.png"))
+    out_png = os.environ.get("CAGESKIN_RENDER_PNG", os.path.join(REPO_ROOT, "docs", "cageskin_pose_check.png"))
     scene.render.filepath = out_png
     bpy.ops.render.render(write_still=True)
     check("EEVEE visual pose render saved", os.path.exists(out_png) and os.path.getsize(out_png) > 5000, out_png)
