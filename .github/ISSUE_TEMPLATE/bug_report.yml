@@ -1,0 +1,93 @@
+name: Bug Report
+description: Report a defect in the CageSkin addon
+title: "[BUG] "
+labels: [bug]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Fill in the required fields and, if possible,
+        reduce the problem to a minimal .blend file.
+
+  - type: dropdown
+    id: blender-version
+    attributes:
+      label: Blender version
+      description: Blender version in use when the problem occurs
+      options:
+        - 4.2 LTS
+        - 4.3
+        - 4.4
+        - 4.5
+        - 4.6
+        - 4.7
+        - 5.0
+        - 5.1
+        - 5.2
+        - 5.2+ (future / nightly builds)
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+      default: 0
+    validations:
+      required: true
+
+  - type: input
+    id: addon-version
+    attributes:
+      label: Addon version
+      description: Installed CageSkin version (e.g. 1.0.0)
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Ordered list of operations that cause the problem
+      placeholder: |
+        1. ...
+        2. ...
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: What actually happens (errors, messages, wrong results)
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / console (optional)
+      description: Output of Blender's system console (Window > Toggle System Console) or terminal
+      placeholder: Paste console output here
+      render: shell
+    validations:
+      required: false

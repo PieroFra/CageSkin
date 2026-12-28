@@ -1,0 +1,39 @@
+name: Feature Request
+description: Suggest a new feature or improvement for CageSkin
+title: "[Feature] "
+labels: [enhancement]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the need and the solution you imagine for CageSkin.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What is the need, difficulty, or current limitation?
+      placeholder: Working with ... requires too many manual steps.
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should the addon behave in your opinion?
+      placeholder: It would be useful to have a button that ...
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered (optional)
+      description: Other solutions you evaluated or use now
+      render: markdown
+    validations:
+      required: false
